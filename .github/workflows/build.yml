@@ -51,8 +51,7 @@ jobs:
       - name: Build
         run: |
           cd kernel
-          export KBUILD_BUILD_USER=uext
-          export KBUILD_BUILD_HOST=uext-build
+          export LOCALVERSION=-UEXT-v0.1-Vanilla
           LTO=thin BUILD_CONFIG=common/build.config.gki.aarch64 build/build.sh
 
       - name: Upload hasil
