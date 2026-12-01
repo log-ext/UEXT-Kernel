@@ -51,6 +51,8 @@ jobs:
       - name: Build
         run: |
           cd kernel
+          : > common/.scmversion
+          grep -n -E "android|KMI|scmversion" common/scripts/setlocalversion
           export LOCALVERSION=-UEXT-v0.1-Vanilla
           LTO=thin BUILD_CONFIG=common/build.config.gki.aarch64 build/build.sh
 
