@@ -8,7 +8,7 @@ Custom GKI kernel only for GKI android12.5.10 device, built with GitHub Actions.
 ## Variants
 | Variant | Status | Description |
 |---|---|---|
-| Vanilla | Available | Unmodified Android Common Kernel, no root, no extra features |
+| Vanilla | Available | Unmodified Android Common Kernel |
 | KernelSU-Next | Planned | With root access |
 | Tweaked | Ideas only | Possible extra tweaks, nothing decided yet |
 
