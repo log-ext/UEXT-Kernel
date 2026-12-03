@@ -1,8 +1,8 @@
 <p align="center">
   <img src="banner.png" alt="UEXT Kernel" width="100%">
 </p>
-## UEXT Kernel
 
+## UEXT Kernel
 Custom GKI kernel only for GKI android12.5.10 device, built with GitHub Actions.
 
 > **Warning:** flashing a custom kernel can cause a bootloop. Use at your own risk.
