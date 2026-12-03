@@ -3,7 +3,7 @@
 </p>
 
 ## UEXT Kernel
-Custom GKI 5.10 kernel built from the Android Common Kernel `android12-5.10-lts` branch, using GitHub Actions.
+Custom GKI 5.10 kernel built from the Android Common Kernel `android12-5.10-lts` branch.
 > **Warning:** flashing a custom kernel can cause a bootloop. Use at your own risk.
 > Always back up your `boot` partition before flashing.
 
