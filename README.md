@@ -17,8 +17,7 @@ Each release states which variant it is and what differs from Vanilla.
 ## Current release: Vanilla
 - Kernel: Android Common Kernel branch `android12-5.10-lts`, Linux 5.10.276
 - Version string: `5.10.276-UEXT-Vanilla`
-- No root, no feature changes. Source changes are limited to:
-- Replaces the kernel only. The ramdisk is left untouched
+- No root, no feature changes.
 
 ## Installation
 1. Flash the zip from recovery: Install, select the zip, swipe to flash.
