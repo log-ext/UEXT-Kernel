@@ -10,8 +10,6 @@ Custom GKI 5.10 kernel built from the Android Common Kernel `android12-5.10-lts`
 | KernelSU-Next | Available | With root access |
 | Tweaked | Ideas only | Possible extra tweaks, nothing decided yet |
 
-Each release states which variant it is and what differs from Vanilla.
-
 ## Current release: Vanilla & KSUN
 - Kernel: Android Common Kernel branch `android12-5.10-lts`, Linux 5.10.276
 - Version string: `5.10.276-UEXT-Vanilla` | `5.10.276-UEXT-KSUN`
