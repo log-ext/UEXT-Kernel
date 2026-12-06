@@ -1,6 +1,3 @@
-<p align="center">
-  <img src="banner.png" alt="UEXT Kernel" width="100%">
-</p>
 
 ## UEXT Kernel
 Custom GKI 5.10 kernel built from the Android Common Kernel `android12-5.10-lts` branch.
