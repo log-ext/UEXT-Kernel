@@ -8,7 +8,7 @@ Custom GKI 5.10 kernel built from the Android Common Kernel `android12-5.10-lts`
 | Variant | Status | Description |
 |---|---|---|
 | Vanilla | Available | Unmodified Android Common Kernel |
-| KernelSU-Next | Planned | With root access |
+| KernelSU-Next | Availdable | With root access |
 | Tweaked | Ideas only | Possible extra tweaks, nothing decided yet |
 
 Each release states which variant it is and what differs from Vanilla.
