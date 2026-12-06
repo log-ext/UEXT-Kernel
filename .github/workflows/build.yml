@@ -1,4 +1,4 @@
-name: Build GKI Kernel (vanilla)
+name: Build GKI Kernel
 
 on:
   workflow_dispatch:
@@ -7,6 +7,14 @@ on:
         description: "Branch manifest"
         required: true
         default: "common-android12-5.10-lts"
+      variant:
+        description: "Varian kernel"
+        required: true
+        type: choice
+        default: vanilla
+        options:
+          - vanilla
+          - ksun
 
 jobs:
   build:
@@ -47,8 +55,9 @@ jobs:
             -b ${{ inputs.branch }} --depth=1
           repo sync -c -j4 --no-tags --no-clone-bundle
           df -h /
+          du -sh .
 
-      - name: Build
+      - name: Terapkan nama dan banner
         run: |
           cd kernel
           : > common/.scmversion
@@ -57,11 +66,37 @@ jobs:
           sed -i '/" (" LINUX_COMPILE_BY "@" LINUX_COMPILE_HOST ")"/d' common/init/version.c
           if grep -q LINUX_COMPILE_BY common/init/version.c; then echo "PATCH BANNER GAGAL"; exit 1; fi
           sed -n '44,56p' common/init/version.c
-          export LOCALVERSION=-UEXT-Vanilla
+
+      - name: Integrasi KernelSU-Next
+        if: ${{ inputs.variant == 'ksun' }}
+        run: |
+          cd kernel
+          curl -LSs "https://raw.githubusercontent.com/KernelSU-Next/KernelSU-Next/refs/heads/dev/kernel/setup.sh" | bash -s dev
+          test -L common/drivers/kernelsu || { echo "SETUP KSUN GAGAL"; exit 1; }
+          echo "KernelSU-Next branch: $(git -C KernelSU-Next rev-parse --abbrev-ref HEAD)"
+          echo "KernelSU-Next commit: $(git -C KernelSU-Next log -1 --oneline)"
+
+      - name: Build
+        run: |
+          cd kernel
+          if [ "${{ inputs.variant }}" = "ksun" ]; then
+            export LOCALVERSION=-UEXT-KSUN
+          else
+            export LOCALVERSION=-UEXT-Vanilla
+          fi
           LTO=thin BUILD_CONFIG=common/build.config.gki.aarch64 build/build.sh
+
+      - name: Cek hasil integrasi KernelSU-Next
+        if: ${{ inputs.variant == 'ksun' }}
+        run: |
+          cd kernel
+          CFG=$(find out -name .config -exec grep -l "^CONFIG_ARM64=y" {} \; | head -1)
+          echo "Config: $CFG"
+          grep -n -E "CONFIG_KSU|CONFIG_KPROBES|CONFIG_EXT4_FS=" "$CFG"
+          grep -q "^CONFIG_KSU=y" "$CFG" || { echo "KSU TIDAK AKTIF"; exit 1; }
 
       - name: Upload hasil
         uses: actions/upload-artifact@v4
         with:
-          name: gki-vanilla
+          name: gki-${{ inputs.variant }}
           path: kernel/out/*/dist/
